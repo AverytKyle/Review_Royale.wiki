@@ -1,2 +1,2 @@
 
-![ReviewRoyaleSchema](https://github.com/user-attachments/assets/94d1e3e6-3b1e-423c-af3a-ae040297d306)
+![ReviewRoyaleSchema](https://github.com/user-attachments/assets/20539eb6-5b01-4843-bdc0-7cfac8789808)
