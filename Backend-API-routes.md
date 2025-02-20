@@ -30,8 +30,16 @@ Body:
   "Businesses": [
     {
       "id": 1,
-      "name": "Work Notes",
-      "user_id": 1,
+      "name": "Tug-On",
+      "userid": 1,
+      "email": "example@aa.io",
+      "phoneNumber": 5556454889,
+      "website": "www.tugon.com",
+      "addressLineOne": "486 W Lindsay St",
+      "addressLineTwo": "Bldg 5",
+      "city": "Port Royal",
+      "state": "Fl",
+      "zip": "33569",
       "createdAt": "2023-10-01T12:00:00Z",
       "updatedAt": "2023-10-01T12:00:00Z"
     }
@@ -57,8 +65,17 @@ Body:
 ```json
 
 {
-  "name": "Work Notes"
-}
+      "id": 1,
+      "name": "Tug-On",
+      "email": "example@aa.io",
+      "phoneNumber": 5556454889,
+      "website": "www.tugon.com",
+      "addressLineOne": "486 W Lindsay St",
+      "addressLineTwo": "Bldg 5",
+      "city": "Port Royal",
+      "state": "Fl",
+      "zip": "33569",
+    }
 ```
 Successful Response:
 
@@ -76,12 +93,20 @@ Body:
 ```json
 
 {
-  "id": 1,
-  "name": "Work Notes",
-  "user_id": 1,
-  "createdAt": "2023-10-01T12:00:00Z",
-  "updatedAt": "2023-10-01T12:00:00Z"
-}
+      "id": 1,
+      "name": "Tug-On",
+      "userid": 1,
+      "email": "example@aa.io",
+      "phoneNumber": 5556454889,
+      "website": "www.tugon.com",
+      "addressLineOne": "486 W Lindsay St",
+      "addressLineTwo": "Bldg 5",
+      "city": "Port Royal",
+      "state": "Fl",
+      "zip": "33569",
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
 ```
 
 ### Edit a business
@@ -104,8 +129,17 @@ Body:
 ```json
 
 {
-  "name": "Updated Work Notes"
-}
+      "id": 1,
+      "name": "Tug-On",
+      "email": "example@aa.io",
+      "phoneNumber": 5556454889,
+      "website": "www.tugon.com",
+      "addressLineOne": "555 W Lindsay St",
+      "addressLineTwo": "Bldg 5",
+      "city": "Port Royal",
+      "state": "Fl",
+      "zip": "33569",
+    }
 ```
 
 Successful Response:
@@ -124,11 +158,21 @@ Body:
 ```json
 
 {
-  "id": 1,
-  "name": "Updated Work Notes",
-  "user_id": 1,
-  "createdAt": "2023-10-01T12:00:00Z",
-  "updatedAt": "2023-10-02T10:00:00Z"
+  {
+      "id": 1,
+      "name": "Tug-On",
+      "userid": 1,
+      "email": "example@aa.io",
+      "phoneNumber": 5556454889,
+      "website": "www.tugon.com",
+      "addressLineOne": "555 W Lindsay St",
+      "addressLineTwo": "Bldg 5",
+      "city": "Port Royal",
+      "state": "Fl",
+      "zip": "33569",
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
 }
 ```
 
@@ -140,7 +184,7 @@ Headers:
 
 
 
-- Content-Type: application/jsonn
+- Content-Type: application/json
 
 
 Body:
@@ -148,7 +192,7 @@ Body:
 ```json
 
 {
-  "message": "Notebook couldn't be found"
+  "message": "Business couldn't be found"
 }
 ```
 
