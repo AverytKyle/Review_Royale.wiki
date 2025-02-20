@@ -64,7 +64,7 @@ Body:
 
 ```json
 
-{
+    {
       "id": 1,
       "name": "Tug-On",
       "email": "example@aa.io",
@@ -92,7 +92,7 @@ Body:
 
 ```json
 
-{
+    {
       "id": 1,
       "name": "Tug-On",
       "userid": 1,
@@ -128,7 +128,7 @@ Body:
 
 ```json
 
-{
+    {
       "id": 1,
       "name": "Tug-On",
       "email": "example@aa.io",
@@ -157,8 +157,8 @@ Body:
 
 ```json
 
-{
   {
+    {
       "id": 1,
       "name": "Tug-On",
       "userid": 1,
@@ -173,7 +173,7 @@ Body:
       "createdAt": "2023-10-01T12:00:00Z",
       "updatedAt": "2023-10-01T12:00:00Z"
     }
-}
+  }
 ```
 
 Error Response: Notebook not found:
@@ -240,5 +240,206 @@ Body:
 
 {
   "message": "Business couldn't be found"
+}
+```
+
+### Get All reviews
+Returns all the reviews owned by the current user.
+
+- **Require Authentication**: `true`
+
+**Request:**
+
+- **Method**: `GET`
+- **Route Path**: `/api/reviews`
+- **Body**: `none`
+
+**Successful Response:**
+
+- **Status Code**: `200`
+- **Headers**:
+ 
+  - Content-Type: application/json
+
+Body:
+
+```json
+
+{
+  "Reviews": [
+    {
+      "id": 1,
+      "userid": 1,
+      "message": "Great place, would come back again!",
+      "stars": 5,
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+  ]
+}
+```
+### Create a review
+Creates and returns a new review.
+
+- **Require Authentication**: `true`
+
+**Request:**
+
+- **Method**: `POST`
+- **Route Path**: `/api/reviews`
+- **Headers**:
+  
+  - Content-Type: application/json
+ 
+Body:
+
+```json
+
+    {
+      "message": "Great place, would come back again!",
+      "stars": 5,
+    }
+```
+Successful Response:
+
+Status Code: 201
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+    {
+      "id": 1,
+      "userid": 1,
+      "message": "Great place, would come back again!",
+      "stars": 5,
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+```
+
+### Edit a review
+Updates and returns an existing review.
+
+- **Require Authentication**: `true`
+- **Require Proper Authorization**: Review must belong to the current user
+
+**Request:**
+
+- **Method**: `PUT`
+- **Route Path**: `/api/reviews/:reviewId`
+- **Headers**:
+  
+  - Content-Type: application/json
+  
+
+Body:
+
+```json
+
+    {
+      "message": "Great place, would come back again!",
+      "stars": 4,
+    }
+```
+
+Successful Response:
+
+Status Code: 200
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+    {
+      "id": 1,
+      "userid": 1,
+      "message": "Great place, would come back again!",
+      "stars": 4,
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+}
+```
+
+Error Response: Review not found:
+
+Status Code: 404
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+  "message": "Review couldn't be found"
+}
+```
+
+### Delete a review
+Deletes an existing review.
+
+- **Require Authentication**: `true`
+- **Require Proper Authorization**: Review must belong to the current user
+
+**Request:**
+
+- **Method**: `DELETE`
+- **Route Path**: `/api/reviews/:reviewId`
+- **Body**: `none`
+
+**Successful Response:**
+
+- **Status Code**: `200`
+- **Headers**:
+
+  Content-Type: application/json
+
+Body:
+
+```json
+
+{
+  "message": "Successfully deleted"
+}
+```
+Error Response: Review not found:
+
+Status Code: 404
+
+Headers:
+
+
+
+Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+  "message": "Review couldn't be found"
 }
 ```
