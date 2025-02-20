@@ -242,6 +242,7 @@ Body:
   "message": "Business couldn't be found"
 }
 ```
+## Reviews
 
 ### Get All reviews
 Returns all the reviews owned by the current user.
@@ -441,5 +442,202 @@ Body:
 
 {
   "message": "Review couldn't be found"
+}
+```
+## Images
+
+### Get All images
+Returns all the images owned by the current business.
+
+- **Require Authentication**: `true`
+
+**Request:**
+
+- **Method**: `GET`
+- **Route Path**: `/api/images`
+- **Body**: `none`
+
+**Successful Response:**
+
+- **Status Code**: `200`
+- **Headers**:
+ 
+  - Content-Type: application/json
+
+Body:
+
+```json
+
+{
+  "Images": [
+    {
+      "id": 1,
+      "businessId": 1,
+      "url": "www.fakeimg.com",
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+  ]
+}
+```
+### Create an image
+Creates and returns a new image.
+
+- **Require Authentication**: `true`
+
+**Request:**
+
+- **Method**: `POST`
+- **Route Path**: `/api/images`
+- **Headers**:
+  
+  - Content-Type: application/json
+ 
+Body:
+
+```json
+
+    {
+      "url": "www.fakeimg.com",
+    }
+```
+Successful Response:
+
+Status Code: 201
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+    {
+      "id": 1,
+      "businessId": 1,
+      "img": "www.fakeimg.com",
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+```
+
+### Edit an image
+Updates and returns an existing image.
+
+- **Require Authentication**: `true`
+- **Require Proper Authorization**: Review must belong to the current business owner
+
+**Request:**
+
+- **Method**: `PUT`
+- **Route Path**: `/api/images/:imageId`
+- **Headers**:
+  
+  - Content-Type: application/json
+  
+
+Body:
+
+```json
+
+    {
+      "url": "www.betterfakeimg.com",
+    }
+```
+
+Successful Response:
+
+Status Code: 200
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+    {
+      "id": 1,
+      "businessId": 1,
+      "img": "www.betterfakeimg.com",
+      "createdAt": "2023-10-01T12:00:00Z",
+      "updatedAt": "2023-10-01T12:00:00Z"
+    }
+}
+```
+
+Error Response: Image not found:
+
+Status Code: 404
+
+Headers:
+
+
+
+- Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+  "message": "Image couldn't be found"
+}
+```
+
+### Delete an image
+Deletes an existing image.
+
+- **Require Authentication**: `true`
+- **Require Proper Authorization**: Image must belong to the current business owner
+
+**Request:**
+
+- **Method**: `DELETE`
+- **Route Path**: `/api/images/:imageId`
+- **Body**: `none`
+
+**Successful Response:**
+
+- **Status Code**: `200`
+- **Headers**:
+
+  Content-Type: application/json
+
+Body:
+
+```json
+
+{
+  "message": "Successfully deleted"
+}
+```
+Error Response: Image not found:
+
+Status Code: 404
+
+Headers:
+
+
+
+Content-Type: application/json
+
+
+Body:
+
+```json
+
+{
+  "message": "Image couldn't be found"
 }
 ```
