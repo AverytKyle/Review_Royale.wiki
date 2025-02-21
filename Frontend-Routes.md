@@ -91,3 +91,45 @@
   - Clicking "Delete" removes the review.
 
 ---
+
+## Images
+
+### 1. Create Image
+- **Route**: `/business-details/:business-id`
+- **Description**: Allows logged-in users to create new image.
+- **Functionality**:
+  - Users can provide url.
+
+---
+
+### 2. View All Images for User
+- **Route**: `/user/images`
+- **Description**: Allows logged-in users to view all their images.
+- **Functionality**:
+  - Displays a list of all images.
+
+---
+
+### 3. View All Images for Business
+- **Route**: `/business-details/:business-id`
+- **Description**: Allows users to view all images for businesses.
+- **Functionality**:
+  - Displays a list of all images for business.
+
+---
+
+### 4. Edit an Image
+- **Route**: `/user/images/:image-id`
+- **Description**: Allows logged-in users to edit images.
+- **Functionality**:
+  - Users can update the url.
+
+---
+
+### 5. Delete an Image
+- **Route**: `/user/images/:image-id`
+- **Description**: Allows logged-in users to delete an image.
+- **Functionality**:
+  - Clicking "Delete" removes the image.
+
+---
