@@ -1,43 +1,51 @@
 # Frontend API Routes for Review Royal
 
-## Notebooks
+## Businesses
 
-### 1. Create Notebooks
-- **Route**: `/notebooks/new`
-- **Description**: Allows logged-in users to create new notebooks.
+### 1. Create Business
+- **Route**: `/business/new`
+- **Description**: Allows logged-in users to create new business.
 - **Functionality**:
-  - Users can provide a title and optional description.
+  - Users can provide information about their business.
 
 ---
 
-### 2. View All Notebooks
-- **Route**: `/notebooks`
-- **Description**: Allows logged-in users to view all their notebooks.
+### 2. View All Businesses for User
+- **Route**: `/user/my-businesses`
+- **Description**: Allows logged-in users to view all their businesses.
 - **Functionality**:
-  - Displays a list of all notebooks.
+  - Displays a list of all businesses.
 
 ---
 
-### 3. View a Specific Notebook
-- **Route**: `/notebooks/:notebookId`
-- **Description**: Allows logged-in users to view a specific notebook and its contents.
+### 3. View All Businesses
+- **Route**: `/search`
+- **Description**: Allows users to view all businesses.
 - **Functionality**:
-  - Displays the notebook's details, including associated notes, tasks, and tags.
+  - Displays a list of all businesses.
 
 ---
 
-### 4. Edit a Notebook
-- **Route**: `/notebooks/:notebookId/edit`
-- **Description**: Allows logged-in users to edit notebook details.
+### 4. View a Specific Business
+- **Route**: `/business-details/:business-id`
+- **Description**: Allows users to view a specific business and its details.
 - **Functionality**:
-  - Users can update the title or description of a notebook.
+  - Displays the business's details, including associated reviews and images.
 
 ---
 
-### 5. Delete a Notebook
-- **Route**: `/notebooks/:notebookId/delete`
-- **Description**: Allows logged-in users to delete a notebook.
+### 5. Edit a Business
+- **Route**: `/user/my-businesses/:business-id`
+- **Description**: Allows logged-in users to edit business details.
 - **Functionality**:
-  - Clicking "Delete" removes the notebook and all its associated notes, tasks, and tags.
+  - Users can update information about the business.
+
+---
+
+### 6. Delete a Business
+- **Route**: `/user/my-businesses/:business-id`
+- **Description**: Allows logged-in users to delete a business.
+- **Functionality**:
+  - Clicking "Delete" removes the business and all its associated reviews and images.
 
 ---
