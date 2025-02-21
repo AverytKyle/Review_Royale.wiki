@@ -49,3 +49,45 @@
   - Clicking "Delete" removes the business and all its associated reviews and images.
 
 ---
+
+## Reviews
+
+### 1. Create Review
+- **Route**: `/business-details/:business-id`
+- **Description**: Allows logged-in users to create new review.
+- **Functionality**:
+  - Users can provide information such as message and stars.
+
+---
+
+### 2. View All Reviews for User
+- **Route**: `/user/reviews`
+- **Description**: Allows logged-in users to view all their reviews.
+- **Functionality**:
+  - Displays a list of all reviews.
+
+---
+
+### 3. View All Reviews for Business
+- **Route**: `/business-details/:business-id`
+- **Description**: Allows users to view all reviews for businesses.
+- **Functionality**:
+  - Displays a list of all reviews for business.
+
+---
+
+### 4. Edit a Review
+- **Route**: `/user/reviews/:review-id`
+- **Description**: Allows logged-in users to edit review details.
+- **Functionality**:
+  - Users can update information in the review.
+
+---
+
+### 5. Delete a Review
+- **Route**: `/user/reviews/:review-id`
+- **Description**: Allows logged-in users to delete a review.
+- **Functionality**:
+  - Clicking "Delete" removes the review.
+
+---
